@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Роллы — это полезно! | Доставка суши</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f1720;
+    color: #e8eef4;
+    line-height: 1.6;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 107, 74, 0.25), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(46, 204, 113, 0.2), transparent 50%),
+      #0f1720;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #ff6b4a, #ffb347, #2ecc71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2.2vw, 1.4rem);
+    max-width: 700px;
+    color: #9fb0c0;
+    margin-bottom: 35px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 44px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #ff6b4a, #ff8c42);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(255, 107, 74, 0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 40px rgba(255, 107, 74, 0.55); }
+
+  .float-emoji {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+    user-select: none;
+  }
+  .e1 { top: 12%; left: 8%; animation-delay: 0s; }
+  .e2 { top: 70%; left: 5%; animation-delay: 1.5s; }
+  .e3 { top: 18%; right: 10%; animation-delay: 0.8s; }
+  .e4 { top: 75%; right: 7%; animation-delay: 2.2s; }
+  .e5 { top: 45%; left: 45%; animation-delay: 3s; font-size: 2rem; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION ===== */
+  section { padding: 80px 20px; max-width: 1150px; margin: 0 auto; }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    margin-bottom: 15px;
+  }
+  .section-sub {
+    text-align: center;
+    color: #9fb0c0;
+    margin-bottom: 55px;
+    font-size: 1.1rem;
+  }
+
+  /* ===== CARDS ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: linear-gradient(160deg, #1a2733, #121c26);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 32px 26px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 140, 66, 0.5);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  }
+  .card .icon { font-size: 2.6rem; margin-bottom: 16px; display: block; }
+  .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: #ffb347; }
+  .card p { color: #9fb0c0; font-size: 0.98rem; }
+
+  /* ===== ЧЕК-ЛИСТ ===== */
+  .checklist { max-width: 750px; margin: 0 auto; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(46, 204, 113, 0.08);
+    border-left: 4px solid #2ecc71;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    transition: background 0.25s;
+  }
+  .check-item:hover { background: rgba(46, 204, 113, 0.15); }
+  .check-item .mark { color: #2ecc71; font-weight: 900; font-size: 1.2rem; }
+  .check-item span:last-child { color: #cfe0ee; }
+
+  /* ===== CTA ===== */
+  .cta {
+    text-align: center;
+    background: linear-gradient(120deg, #ff6b4a, #ff8c42 60%, #ffb347);
+    border-radius: 28px;
+    padding: 65px 25px;
+    margin: 40px auto 80px;
+    max-width: 1000px;
+    box-shadow: 0 25px 60px rgba(255, 107, 74, 0.3);
+  }
+  .cta h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: #1a1108; margin-bottom: 14px; }
+  .cta p { color: #2d1a0e; font-size: 1.1rem; margin-bottom: 30px; }
+  .cta .btn {
+    background: #1a1108;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .cta .btn:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #5f7182;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="float-emoji e1">🍣</span>
+    <span class="float-emoji e2">🍤</span>
+    <span class="float-emoji e3">🥢</span>
+    <span class="float-emoji e4">🍙</span>
+    <span class="float-emoji e5">🥑</span>
+
+    <h1>Заказывать роллы — полезно!</h1>
+    <p>Свежая рыба, рис, овощи и минимум готовки. Узнайте, почему доставка роллов — это не просто вкусно, а ещё и разумно.</p>
+    <a class="btn" href="https://sumeshi.ru/">Заказать сейчас 🍣</a>
+  </header>
+
+  <!-- ПОЛЬЗА -->
+  <section>
+    <h2 class="section-title">5 причин заказать роллы 🥢</h2>
+    <p class="section-sub">Вкус, польза и удобство в одной коробке</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🐟</span>
+        <h3>Источник Omega-3</h3>
+        <p>Лосось, тунец и другие виды рыбы богаты Omega-3 — полезными жирами для сердца, мозга и сосудов.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🍚</span>
+        <h3>Лёгкие углеводы</h3>
+        <p>Рис с умеренным содержанием клетчатки и без тяжёлых соусов даёт энергию, не перегружая желудок.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🥑</span>
+        <h3>Витамины и минералы</h3>
+        <p>Авокадо, огурец, водоросли нори и имбирь — это йод, калий, витамины A, C и группы B.</p>
+      </div>
+      <div class="card">
+        <span class="icon">⏱️</span>
+        <h3>Экономия времени</h3>
+        <p>Не нужно готовить, мыть посуду и стоять у плиты. Ужин приезжает за 30–40 минут.</p>
+      </div>
+      <div class="card">
+        <span class="icon">⚖️</span>
+        <h3>Контроль порций</h3>
+        <p>Роллы — это готовые порционные кусочки. Легко посчитать калории и не переедать.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🎉</span>
+        <h3>Настроение</h3>
+        <p>Красивая подача, вкус и ритуал с палочками — маленький праздник прямо дома.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЧЕК-ЛИСТ -->
+  <section>
+    <h2 class="section-title">Как заказывать с пользой ✅</h2>
+    <p class="section-sub">Простой чек-лист для правильного выбора</p>
+
+    <div class="checklist">
+      <div class="check-item"><span class="mark">✓</span><span>Выбирайте роллы с рыбой, а не с панировкой и майонезом.</span></div>
+      <div class="check-item"><span class="mark">✓</span><span>Проверяйте свежесть: у хорошей доставки рыба охлаждённая, а не замороженная повторно.</span></div>
+      <div class="check-item"><span class="mark">✓</span><span>Заказывайте 1–2 вида роллов вместо огромного сета — так проще контролировать порцию.</span></div>
+      <div class="check-item"><span class="mark">✓</span><span>Добавьте к заказу овощной салат или мисо-суп для баланса.</span></div>
+      <div class="check-item"><span class="mark">✓</span><span>Соус — отдельно, а не залитым сверху: меньше калорий и больше вкуса рыбы.</span></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="order">
+    <div class="cta">
+      <h2>Готовы попробовать? 🍱</h2>
+      <p>Свежие роллы с доставкой за 40 минут. Полезно, вкусно и без готовки.</p>
+      <a class="btn" href="#">Оформить заказ</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Роллы — это полезно. Сайт создан для демонстрации. 🍣
+  </footer>
+
+</body>
+</html>
